@@ -1,3 +1,9 @@
+# 1.16.5-1.18.4
+
+**Fixes**
+```
+- Can no longer revive people in spectator mode
+```
 # 1.16.5-1.18.3
 
 **Fixes**

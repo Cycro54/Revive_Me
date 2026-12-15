@@ -153,7 +153,8 @@ public class RenderFallPlateEvent {
                 InvoText message = null;
                 boolean canOverkillRevive = ReviveMeConfig.overkillAmount != -1 && cap.canPlayerRevive();
                 boolean lookingAtDownedPlayer = mC.crosshairPickEntity == player && !player.isDeadOrDying() && !iAmFallen;
-                if (lookingAtDownedPlayer) {
+                boolean notInSpectator = !ClientUtil.getPlayer().isSpectator();
+                if (lookingAtDownedPlayer && notInSpectator) {
                     if (mC.player.isShiftKeyDown()) {
                         if (cap.getKillTime(false) > 0) {
                             message = InvoText.translate("revive-me.fall_plate.cant_kill");
@@ -184,7 +185,7 @@ public class RenderFallPlateEvent {
                             .append(InvoText.literal(" ABBA").withStyle(true, InvoTextFormat.filter( TextFormatting.BOLD, TextFormatting.RED, TextFormatting.OBFUSCATED)));
                 }
 
-                if (message != null || (lookingAtDownedPlayer && canOverkillRevive)) {
+                if (message != null || (lookingAtDownedPlayer && notInSpectator && canOverkillRevive)) {
                     boolean wasNull = message == null;
 
                     InvoText overkillText = InvoText.translate("revive-me.fall_plate.revive").setArgs(
@@ -206,7 +207,7 @@ public class RenderFallPlateEvent {
                     TextUtil.renderText(stack, message.getText(), false, 1,
                             txtZone.copy().inflate(-2, -2), TextUtil.txtAlignment.MIDDLE);
 
-                    if (!wasNull && canOverkillRevive){
+                    if (!wasNull && canOverkillRevive && notInSpectator){
                         ClientUtil.blitColor(stack, txtZone.shift(0, txtZone.height() + 3), blackBg);
                         TextUtil.renderText(stack, overkillText.getText(), false, 1,
                                 txtZone.copy().inflate(-2, -2), TextUtil.txtAlignment.MIDDLE);

@@ -97,6 +97,7 @@ public class KeyInit {
         rightOption = KeybindsInit.addBind(new CustomKeybind(new KeyBinding("key." + ReviveMe.MOD_ID + "." + "rightOption",
                 KeyConflictContext.GUI, InputMappings.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_2, "key.category." + ReviveMe.MOD_ID),
                 (action) -> {
+                    if (ClientUtil.getPlayer().isSpectator()) return;
                     if (FallScreenEvent.guiToggled) return;
                     if (action == GLFW.GLFW_REPEAT) return;
                     if (ClientUtil.mC.screen != null) return;
