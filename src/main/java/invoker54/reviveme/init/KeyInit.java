@@ -108,6 +108,7 @@ public class KeyInit {
                 (action) -> {
                     if (rightOption.keyBind.getKey().getType() == InputConstants.Type.MOUSE && !KeyEvents.isPostMouse)
                         return;
+                    if (ClientUtil.getPlayer().isSpectator()) return;
                     if (FallScreenEvent.guiToggled) return;
                     if (action == GLFW.GLFW_REPEAT) return;
                     if (ClientUtil.getMinecraft().screen != null) return;
