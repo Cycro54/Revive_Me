@@ -61,8 +61,8 @@ jobs:
           game-versions: ${{ steps.all.outputs.minecraft_version_range }}
           dependencies: |
             invocore-utility-mod(required)
-          curseforge-id: 676140
-          curseforge-token: ${{ secrets.CURSE_TOKEN }}
+          # curseforge-id: 676140
+          # curseforge-token: ${{ secrets.CURSE_TOKEN }}
           modrinth-id: e1Ub5iPm
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
 
